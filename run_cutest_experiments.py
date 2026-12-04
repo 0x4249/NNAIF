@@ -469,7 +469,7 @@ def run_experiments(experiment_dict,
         score_list = hu.load_pkl(score_list_path)
         model.load_state_dict(torch.load(model_path))
         opt.load_state_dict(torch.load(opt_path))
-        start_iter = score_list[-1]["iteration count"] + 1
+        start_iter = score_list[-1]["Iteration #"] + 1
         
         # Load counters
         total_obj_closure_evals = score_list[-1]["Total Objective Closure Evaluations"]
