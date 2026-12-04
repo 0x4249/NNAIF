@@ -2,6 +2,12 @@
 from haven import haven_utils as hu
 
 
+# Dimension sweeps: benchmark name -> (CUTEst problem, sizes N). The optimum is
+# 0 at every size for both problems. ARGTRIGLS only builds at N = 10, 50, 100, 200.
+DIMENSION_SWEEPS = {"BROYDNBDLS Dimension Sweep":("BROYDNBDLS", [50, 100, 500, 1000]),
+                    "ARGTRIGLS Dimension Sweep":("ARGTRIGLS", [10, 50, 100, 200])}
+
+
 def get_high_dimensional_CUTEst_benchmark_dict(benchmark_name,
                                                opt_dict_list,
                                                num_samples=1,
@@ -109,8 +115,41 @@ def get_high_dimensional_CUTEst_benchmark_dict(benchmark_name,
                           "maximum number of function evaluations":max_func_evals_list,
                           "runs":runs_list
                          }
-    
-    
+
+
+    elif benchmark_name in DIMENSION_SWEEPS:
+        # Same problem at several sizes, all under this file's optimizer
+        # settings (identical to the medium and very high configs), so only N
+        # varies. Sizes the paper ran under the low dimensional config
+        # (BROYDNBDLS N=50, ARGTRIGLS N=10) are re-run here, because that
+        # config uses a d+1 point stencil and turns the NNAIF filter off.
+        problem, sizes = DIMENSION_SWEEPS[benchmark_name]
+        cutest_problem_dict_list = [{"CUTEst problem":problem,
+                                     "SIF params":{"N":n},
+                                     "solution":0.0}
+                                    for n in sizes
+                                   ]
+        noise_type_list = ["additive scaled by starting point"]
+        obj_noise_dict_list = [{"name":"symmetric uniform random sampler",
+                                "scaling factor":1e-4}
+                              ]
+        grad_noise_dict_list = [{"name":"spherical ball uniform random sampler",
+                                 "scaling factor":0.0}
+                               ]
+        num_samples_list = [num_samples]
+        max_func_evals_list = [max_func_evals]
+        runs_list = [i for i in range(runs)]
+        benchmark_dict = {"CUTEst problem dictionary":cutest_problem_dict_list,
+                          "noise type":noise_type_list,
+                          "objective noise dictionary":obj_noise_dict_list,
+                          "gradient noise dictionary":grad_noise_dict_list,
+                          "optimizer dictionary":opt_dict_list,
+                          "number of samples":num_samples_list,
+                          "maximum number of function evaluations":max_func_evals_list,
+                          "runs":runs_list
+                         }
+
+
     else:
         raise ValueError("The high dimensional (200 < d <= 3000) CUTEst benchmark %s is not implemented..." % benchmark_name)
         
@@ -319,13 +358,22 @@ opt_dict_list = NNAIF_dict_list + IMFIL_dict_list + SGPGD_dict_list + EMNA_dict_
 # ===============
 HIGH_DIM_CUTEST_EXP_GROUPS = {}
 benchmarks_list = ["CUTEst No Noise",
-                   "CUTEst Scaled Noise"
+                   "CUTEst Scaled Noise",
+                   "BROYDNBDLS Dimension Sweep",
+                   "ARGTRIGLS Dimension Sweep"
                   ]
+
+# Independent runs per benchmark (default 25, as in the paper). The sweeps use
+# fewer to keep compute manageable: 4 sizes x 8 methods x 10 runs = 320 runs each.
+# BROYDNBDLS N=5000 is left out; the paper's very high dimensional result (same
+# optimizer settings, 25 runs) can serve as that point.
+runs_per_benchmark = {name:10 for name in DIMENSION_SWEEPS}
 
 
 for benchmark_name in benchmarks_list:
     benchmark_dict = get_high_dimensional_CUTEst_benchmark_dict(benchmark_name,
-                                                                opt_dict_list)
+                                                                opt_dict_list,
+                                                                runs=runs_per_benchmark.get(benchmark_name, 25))
     HIGH_DIM_CUTEST_EXP_GROUPS["%s" % benchmark_name] = hu.cartesian_exp_group(benchmark_dict)
     
 
