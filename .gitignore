@@ -1,2 +1,10 @@
 __pycache__/
 
+
+# Raw experiment output (run_cutest_experiments.py -sb ...)
+results_*/
+
+# Compiled PyCUTEst problems; also the stray folder PyCUTEst creates in the
+# working directory if env.sh wasn't sourced
+pycutest_cache/
+pycutest_cache_holder/
