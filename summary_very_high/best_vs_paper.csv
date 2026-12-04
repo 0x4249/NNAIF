@@ -1,0 +1,7 @@
+problem,ours_NNAIF,ours_NNAIF_variant,ours_best_alt,ours_best_alt_method,paper_NNAIF,paper_best_alt,paper_best_alt_method
+BROYDNBDLS (N=5000),-9.72,NNAIF-BFGS,5.05,GD,-9.72,5.05,GD
+DIXMAANC (M=3000),-9.2,NNAIF-I,5.33,GD,-8.77,5.33,GD
+NONDIA (N=5000),4.14e-09,NNAIF-I,4.87,EMNA,-1.86e-08,4.87,EMNA
+POWELLSG (N=5000),5.28,NNAIF-I,5.31,CMA-ES,5.28,5.31,CMA-ES
+POWER (N=5000),-12.9,NNAIF-I,13.9,GD,-11.7,13.9,GD
+SROSENBR (N/2=2500),3.4,NNAIF-I,3.4,GD,2.4,4.42,GD

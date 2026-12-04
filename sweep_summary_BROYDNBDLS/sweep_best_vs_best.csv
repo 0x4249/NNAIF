@@ -1,0 +1,5 @@
+N,best_NNAIF,NNAIF_variant,best_baseline,baseline_method,margin_orders_of_magnitude,winner
+50,-0.168,NNAIF-I,-0.278,GD,-0.11,baseline
+100,-11.2,NNAIF-I,1.61,GD,12.8,NNAIF
+500,-10.6,NNAIF-I,3.68,GD,14.3,NNAIF
+1000,-10.3,NNAIF-I,4.16,GD,14.5,NNAIF

@@ -1,0 +1,8 @@
+problem,ours_NNAIF,ours_NNAIF_variant,ours_best_alt,ours_best_alt_method,paper_NNAIF,paper_best_alt,paper_best_alt_method
+ARWHEAD (N=500),2.41,NNAIF-BFGS,1.3,CMA-ES,,,
+BOXPOWER (N=1000),0.687,NNAIF-I,1.6,CMA-ES,,,
+CHAINWOO,4.21,NNAIF-BFGS,6.05,GD,,,
+CYCLOOCFLS,3.22,NNAIF-I,3.08,GD,,,
+EXTROSNB (N=1000),-5.81e-05,NNAIF-BFGS,4.62,GD,,,
+MODBEALE,4.15,NNAIF-I,5.74,CMA-ES,,,
+SROSENBR,2.4,NNAIF-I,2.34,GD,,,
